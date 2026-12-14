@@ -22,7 +22,7 @@ npm run build
 `next build` outputs a pure static export (`output: "export"`, `images: { unoptimized: true }`) into `./out/`.
 
 ## 4. Cloudflare Workers Deployment (`wrangler.jsonc`)
-- **Project / Worker Name**: `glora-lichi-white-hand-wash` ([wrangler.jsonc](../wrangler.jsonc))
+- **Project / Worker Name**: `glora-lichi-white-hand-wash` ([wrangler.jsonc](../wrangler.jsonc), `"workers_dev": true`)
 - **Root Directory**: `/`
 - **Build Command**: `npm run build` (generates `./out/`)
 - **Deploy Command**: `npx wrangler deploy` (or `npx wrangler deploy --dry-run` to validate locally)
