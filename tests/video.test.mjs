@@ -12,10 +12,15 @@ import {
 
 const ROOT = process.cwd();
 
-test("all 720 hero WebP frames and master 30s MP4 video exist", () => {
+test("optimized deployment MP4 (< 24 MiB), master archive MP4, and all 720 hero WebP frames exist", () => {
   const mp4 = path.join(ROOT, "public/videos/glora-hero.mp4");
+  const masterMp4 = path.join(ROOT, "assets/originals/glora-hero-master.mp4");
   assert.ok(fs.existsSync(mp4), "Missing public/videos/glora-hero.mp4");
-  assert.ok(fs.statSync(mp4).size > 20_000_000, "Master MP4 smaller than expected");
+  assert.ok(fs.existsSync(masterMp4), "Missing archived assets/originals/glora-hero-master.mp4");
+  const deploySize = fs.statSync(mp4).size;
+  assert.ok(deploySize > 2_000_000, "Deployed MP4 smaller than expected");
+  assert.ok(deploySize < 24 * 1024 * 1024, `Deployed MP4 exceeds Cloudflare 24 MiB target: ${deploySize}`);
+  assert.ok(fs.statSync(masterMp4).size > 20_000_000, "Original master MP4 smaller than expected");
 
   for (let i = 1; i <= 720; i += 1) {
     const framePath = path.join(

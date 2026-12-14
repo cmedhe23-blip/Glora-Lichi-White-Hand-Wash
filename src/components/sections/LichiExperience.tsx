@@ -20,16 +20,12 @@ export function LichiExperience({ mode }: StoryChapterProps) {
       >
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-20 mix-blend-screen"
-        >
-          <Image
-            src={productAssets.lycheeScene}
-            alt=""
-            fill
-            sizes="100vw"
-            className="object-cover blur-[2px]"
-          />
-        </div>
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 52% 48% at 24% 48%, rgba(244,201,216,0.16), transparent 72%), radial-gradient(ellipse 46% 52% at 82% 28%, rgba(213,187,145,0.14), transparent 70%)",
+          }}
+        />
 
         <div className="relative z-10 mx-auto max-w-[1520px] flex flex-col gap-10">
           <div
