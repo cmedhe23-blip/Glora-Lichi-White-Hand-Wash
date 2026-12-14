@@ -1,0 +1,17 @@
+# 18 — Bug Fix Report
+
+## Issues Discovered & Resolved During Testing & Audit
+
+| Priority | Component / File | Root Cause Discovered | Fix Implemented |
+|---|---|---|---|
+| **P1 (High)** | `src/components/StoryStage.tsx` | `dockY` was set to `anchors.ritual.sectionCenterScrollY`, where `#story-stage` bottom was still ~`94px` below viewport bottom (`vh`). Switching from `position: fixed` to `position: absolute; bottom: 0` at that point caused a ~94px downward visual jump before `#studio`. | Added `computeStageBounds()` computing `dockY = Math.max(anchors.ritual.sectionCenterScrollY, bottomDoc - vh)` (and refreshing on `ScrollTrigger.refresh`) so `wrap` transitions cleanly from `fixed` to `absolute; bottom: 0` at exact flush (`0px` snap). |
+| **P1 (High)** | `src/components/product/ProductStudio.tsx` | `AutoFitCamera` computed `THREE.Box3` camera fit without factoring in `exploded` vertical pump lift (`+0.56`) or tracking `exploded` in its `useEffect`, leaving minimal top headroom when Exploded View toggled on shorter mobile canvases; mobile canvas height was hardcoded to `480px`. | Passed `exploded` into `AutoFitCamera`, added `+ (exploded ? 0.56 : 0)` vertical headroom inside `fitH = effectiveHeight / 0.72`, adjusted lookAt Y smoothly, and matched responsive canvas sizing (`h-[46svh] min-h-[280px] max-h-[460px] sm:h-[580px]`) to `ProductViewer`. |
+| **P1 (High)** | `src/hooks/useProductPosition.ts` | Audited user recording frame `ref-013.jpg` (`1894×862`): in `Benefits`, white pump top touched `"beside the bottle"`. | Added strict `benefitsSafeTop` constraint (`headingBottomInViewport + 30px` desktop/tablet, `+22px` mobile) constraining both `heightPx` and `centerY` strictly below subtitle text. |
+| **P1 (High)** | `src/components/sections/LichiExperience.tsx` | Audited user recording frame `ref-010.jpg`: `/images/lychee-scene.webp` background contained a faint embedded duplicate bottle behind `"The Essence of Lichi."`. | Replaced with pure botanical rose-gold radial gradients so only the single persistent moving bottle renders. |
+| **P2 (Medium)** | `src/components/hero/CinematicHero.tsx`, `HeroTypography.tsx` | Hero progress indicator animated layout property `width` during scroll updates. | Switched to GPU-only `transform: scaleX(...)` with `origin-left will-change-transform`. |
+| **P2 (Medium)** | `src/components/StoryStage.tsx`, `PersistentProduct.tsx`, `SmoothScroll.tsx` | Per-frame `setBenefitsVis` state calls, `box.style.width`/`height` reflows, `backgroundPosition` sheen repaints, and `window.scrollY` quantization caused subtle scroll friction. | Removed per-frame React state updates, fixed base box dimensions outside scroll loop using `scale()`, moved sheen to GPU `translate3d`, removed per-frame CSS `drop-shadow`, and damped with `gsap.ticker` exponential smoothing (`1 - Math.exp(-k * dt)`). |
+| **P2 (Medium)** | `src/animations/*.ts`, `README.md`, `package.json` | Interface imports without `type` modifier broke native Node ESM type stripping in tests; `README.md` still listed `300 ml`. | Added explicit `type` modifiers to interface imports, added `"test"` script to `package.json`, and synced `README.md` & docs to `250 ml` and owner-approved `COMPANY_INFO`. |
+
+## Remaining Issues / Open Decisions
+- Printable QR assets under `public/qr/` await final public HTTPS domain confirmation from the project owner before encoding.
+- Physical iOS/Android & Lighthouse Core Web Vitals profiling should be executed after deployment over HTTPS.

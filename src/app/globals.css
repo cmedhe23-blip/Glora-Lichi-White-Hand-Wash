@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+:root {
+  --midnight-burgundy: #19090d;
+  --deep-burgundy: #290b16;
+  --cabernet: #350f1b;
+  --chocolate-rose: #421f22;
+  --glora-magenta: #ad003f;
+  --champagne: #d5bb91;
+  --rose-silk: #f4c9d8;
+  --pearl-white: #fff9f3;
+  --warm-ivory: #f7eee8;
+
+  --header-height: 64px;
+  --background: var(--midnight-burgundy);
+  --foreground: var(--pearl-white);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-height: 80px;
+  }
+}
+
+@theme inline {
+  --color-midnight-burgundy: var(--midnight-burgundy);
+  --color-deep-burgundy: var(--deep-burgundy);
+  --color-cabernet: var(--cabernet);
+  --color-chocolate-rose: var(--chocolate-rose);
+  --color-glora-magenta: var(--glora-magenta);
+  --color-champagne: var(--champagne);
+  --color-rose-silk: var(--rose-silk);
+  --color-pearl-white: var(--pearl-white);
+  --color-warm-ivory: var(--warm-ivory);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  background-color: var(--midnight-burgundy);
+  color: var(--pearl-white);
+  scroll-behavior: auto;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  background-color: var(--midnight-burgundy);
+  color: var(--pearl-white);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Fluid editorial scale */
+.text-hero-display {
+  font-family: var(--font-serif);
+  font-size: clamp(2.65rem, 5.8vw, 5.5rem);
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+}
+
+.text-section-display {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 5vw, 4.25rem);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
+}
+
+.text-editorial-sub {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.0vw, 1.75rem);
+  line-height: 1.25;
+}
+
+.text-editorial-body {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.1vw, 1.125rem);
+  line-height: 1.72;
+}
+
+.text-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* Accessible luxury focus outline */
+:focus-visible {
+  outline: 2px solid var(--champagne);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: rgba(173, 0, 63, 0.28);
+  color: var(--pearl-white);
+}
+
+/* Subtle studio ambient overlays */
+.silk-sheen {
+  background-image: radial-gradient(
+      ellipse 70% 55% at 72% 38%,
+      rgba(213, 187, 145, 0.14),
+      transparent 70%
+    ),
+    radial-gradient(
+      ellipse 55% 55% at 22% 72%,
+      rgba(173, 0, 63, 0.14),
+      transparent 68%
+    );
+}
+
+.marble-sheen {
+  background-image: radial-gradient(
+      ellipse 65% 50% at 70% 45%,
+      rgba(213, 187, 145, 0.24),
+      transparent 68%
+    ),
+    linear-gradient(
+      130deg,
+      #f8efe8 0%,
+      #f7eee8 52%,
+      rgba(244, 201, 216, 0.34) 100%
+    );
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.42);
+    opacity: 0.16;
+  }
+}
+
+.hotspot-pulse {
+  animation: gentle-pulse 2.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hotspot-pulse {
+    animation: none;
+  }
+}
